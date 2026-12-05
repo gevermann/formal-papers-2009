@@ -1,0 +1,66 @@
+# Coefficients of Cyclotomic Polynomials (`arXiv:0909.0995v1`)
+
+Lean 4 formalization of Pingzhi Yuan, *Coefficients of cyclotomic polynomials* (`arXiv:0909.0995v1`).
+
+## Formalization Notes
+
+All top-level theorem and lemma statements in Pingzhi Yuan, *Coefficients of cyclotomic polynomials* (`arXiv:0909.0995v1`, 2009) hold as stated once routine typographical symbols are read in their intended sense. One intermediate proof-step evaluation in Section 3 depends on the parity of $m$, as recorded below alongside minor typographical notes.
+
+### 1. Parity Dependence of $c(m, 2)$ in Section 3 (`arXiv:0909.0995v1`, `main.tex` lines 188–198)
+
+- **Source location**: `arXiv:0909.0995v1`, Section 3 (*The proof of Theorem 1*), `main.tex` lines 188–198, immediately following Equation (4).
+- **Note**: For squarefree $m > 1$ with $\mu(m) = 1$ and smallest two prime divisors $q_3 < q_4$, Equation (4) (`main.tex` lines 190–191) accurately expands
+  $$\frac{1}{\Phi_m(x)} \equiv \frac{(1 - x^{q_3})(1 - x^{q_4})}{1 - x} \equiv 1 + x + x^2 + \cdots + x^{q_3 - 1} - x^{q_4} - x^{q_4 + 1} \pmod{x^{q_4 + 2}}.$$
+  Lines 194–197 then state that $c(m, k) = 1$ if $k \equiv \beta \pmod m$ with $\beta \in \{1, 2\}$ and deduce from Equation (3) that $a(m_1 m, p_\ell + 1) = 1 - \ell$ (written with index letter $t$ in the preprint). When $m$ is even, $q_3 = 2$, so the geometric sum $\sum_{i = 0}^{q_3 - 1} x^i = 1 + x$ terminates at degree $1 < 2 < q_4$; consequently $c(m, k) = 0$ rather than $1$ for $k \equiv 2 \pmod m$, and Equation (3) at $k = p_\ell + 1$ yields $a(m_1 m, p_\ell + 1) = 0 - \ell \cdot 1 = -\ell$ rather than $1 - \ell$. Note that an even input such as $m = 6$ already satisfies the Section 3 reduction assumptions ($m > 1$, squarefree, $\mu(m) = 1$), so $q_3 = 2$ occurs directly on valid inputs of Theorem 1.1.
+- **Lean counterexample**: `Papers.arxiv_0909_0995.recipCyclotomicCoeff_six_two_counterexample` (`Papers/arxiv-0909.0995/ReciprocalSeries.lean`) verifies on $m = 6$ ($\Phi_6(x) = x^2 - x + 1$, $q_3 = 2 < q_4 = 3$) that $1 < 6$, `Squarefree 6`, and $\mu(6) = 1$ all hold, while
+  $$c(6, 2) = \mathrm{recipCyclotomicCoeff}\; 6\; 2 = 0 \ne 1.$$
+- **Sharp amended statements and completion of the proof**:
+  - For odd squarefree $m > 1$ with $\mu(m) = 1$, $q_3 \ge 3$ gives $c(m, k) = 1$ for $k \equiv 2 \pmod m$ (`Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_one_of_modEq_two_of_odd`) and $a(m m_1, p_{\ell - 1} + 1) = 1 - \ell$ (`Papers.arxiv_0909_0995.cyclotomicCoeff_mul_auxFactorNeg_last_add_one_of_odd`), while for even squarefree $m > 1$ with $\mu(m) = 1$ one has $c(m, k) = 0$ for $k \equiv 2 \pmod m$ (`Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_zero_of_modEq_two_of_even`) and $a(m m_1, p_{\ell - 1} + 1) = -\ell$ (`Papers.arxiv_0909_0995.cyclotomicCoeff_mul_auxFactorNeg_last_add_one_of_even`).
+  - Because $c(m, k) = 1$ holds unconditionally for both $\beta = 0$ and $\beta = 1$ (`Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_one_of_modEq_zero` and `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_one_of_modEq_one`), evaluating Equation (3) at $k = p_{\ell - 1}$ instead of $p_{\ell - 1} + 1$ gives $a(m m_1, p_{\ell - 1}) = c(m, 1) - \ell c(m, 0) = 1 - \ell$ uniformly for all squarefree $m > 1$ with $\mu(m) = 1$ regardless of parity (`Papers.arxiv_0909_0995.cyclotomicCoeff_mul_auxFactorNeg_last`), alongside $a(m m_1, p_{\ell - 1} + q_4) = \ell - 1$ (`Papers.arxiv_0909_0995.cyclotomicCoeff_mul_auxFactorNeg_last_add_sndMinPrime`). Theorem 1.1 therefore holds in full generality without modification.
+
+### 2. Minor Typographical and Notational Notes (`arXiv:0909.0995v1`)
+
+- **Section 1, `main.tex` line 66**: The introductory display $1 / \Phi_n(x) = \sum_{k = 0}^{\varphi(n)} c(n, k) x^k$ writes $\varphi(n)$ in place of $\infty$ on the Taylor series of $1 / \Phi_n(x)$ around $x = 0$; Lemma 2.1 and Section 3 treat $c(n, k)$ for all $k \ge 0$, modeled via `Papers.arxiv_0909_0995.recipCyclotomicSeries`.
+- **Section 1, Theorem 1.1 (`main.tex` line 101)**: Writes $S(m; r, t) = R(m; s, t) = \mathbb{Z}$ with an unbound symbol $r$ in place of $s$ (cf. `main.tex` lines 94 and 149, which define and prove $S(m; s, t) = \mathbb{Z}$). Also, lines 93 and 100 write "$s > t \ge 0$ be positive integers with $\gcd(s, t) = 1$"; the formalization allows $t = 0$ (`t < s` in `ℕ`, where $\gcd(s, 0) = 1$ forces $s = 1$), matching $t \ge 0$ and the equivalence with Theorem 1.2.
+- **Section 3 (`main.tex` lines 152–198, 212–217)**: The proof reuses the symbol $t$ for both the fixed progression residue ($0 \le t < s$) and the arbitrary positive prime-tuple length ($\ell \ge 1$ in Lean); writes $N < p_1$ for $n < p_1$ on line 155; writes $m_1$ and $\Phi_{m m_1}(x)$ in place of $\bar{m}_1$ on lines 212 and 215; writes $k \le 2 p_1$ on line 217 where congruence modulo $x^{2 p_1}$ gives $k < 2 p_1$; and takes $n$ large enough ($n > m$ in addition to $n > N_0$ and $n \ge 8 q_4$) so that $q_2 > q_1 > 2 p_1 > m$ ensures $\gcd(m, m_1) = \gcd(m, \bar{m}_1) = 1$.
+
+## Source & Attribution
+
+- **Title**: Coefficients of cyclotomic polynomials
+- **Author**: Pingzhi Yuan (School of Mathematics, South China Normal University, Guangzhou 510631, P. R. China)
+- **Source**: [https://arxiv.org/abs/0909.0995](https://arxiv.org/abs/0909.0995) (`arXiv:0909.0995v1`, submitted 2009-09-05)
+- **Copyright**: Copyright © 2009 Pingzhi Yuan.
+- **License**: Creative Commons Attribution 3.0 Unported ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); legal code: [https://creativecommons.org/licenses/by/3.0/legalcode](https://creativecommons.org/licenses/by/3.0/legalcode)).
+- **Disclaimer of Warranties**: The source work is licensed subject to the disclaimer of warranties and limitation on liability in Sections 5–6 of CC BY 3.0 and is provided without warranties of any kind.
+- **Modifications / Adaptation**: The Lean 4 modules in `Papers/arxiv-0909.0995/`, the umbrella module `Papers/arxiv-0909.0995.lean`, and the accompanying documentation files `README.md` are an AI-generated formalization adapted from the source preprint `arXiv:0909.0995v1`.
+- **Non-Endorsement**: This adaptation does not imply endorsement by the original author or licensor.
+
+## Mathematical Scope
+
+Every definition, lemma, intermediate Section 3 identity, and main theorem of `arXiv:0909.0995v1` is formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No external axiom pillars, conditional conjecture hypotheses, or omitted sections are present.
+
+Let $\Phi_n(x) = \sum_{k = 0}^{\varphi(n)} a(n, k) x^k$ denote the $n$-th cyclotomic polynomial (`Polynomial.cyclotomic n ℤ`) and let $1 / \Phi_n(x) = \sum_{k = 0}^{\infty} c(n, k) x^k$ denote its formal power-series reciprocal around $x = 0$ (`Papers.arxiv_0909_0995.recipCyclotomicSeries n ℤ`). Extending the result of Ji, Li, and Moree (2009) that $\{a(m n, k) \mid n \ge 1, k \ge 0\} = \{c(m n, k) \mid n \ge 1, k \ge 0\} = \mathbb{Z}$ for every $m \ge 1$, Yuan proves that every integer occurs among the coefficients of $\Phi_N(x)$ and $1 / \Phi_N(x)$ along any non-constant arithmetic progression $N = n s + t$ ($s > t \ge 0$).
+
+### Main Formalized Results
+
+- **Theorem 1.1** (`Papers.arxiv_0909_0995.cyclotomicCoeffArithProgRange_eq_univ`, `Papers.arxiv_0909_0995.recipCyclotomicCoeffArithProgRange_eq_univ`, `Papers.arxiv_0909_0995.cyclotomicCoeffArithProgRange_and_recip_eq_univ`): For integers $m \ge 1$ and $s > t \ge 0$ with $\gcd(s, t) = 1$,
+  $$S(m; s, t) = \{a(m(s n + t), k) \mid n \ge 1,\, k \ge 0\} = \mathbb{Z}, \qquad R(m; s, t) = \{c(m(s n + t), k) \mid n \ge 1,\, k \ge 0\} = \mathbb{Z}.$$
+- **Theorem 1.2** (`Papers.arxiv_0909_0995.cyclotomicCoeff_posArithProg_eq_univ`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_posArithProg_eq_univ`, `Papers.arxiv_0909_0995.cyclotomicCoeff_arithProg_eq_univ`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_arithProg_eq_univ`, `Papers.arxiv_0909_0995.cyclotomicCoeff_and_recip_arithProg_eq_univ`, `Papers.arxiv_0909_0995.cyclotomicCoeff_intArithProg_eq_univ`): For any integers $s > t \ge 0$,
+  $$\{a(n s + t, k) \mid n, k \in \mathbb{N}\} = \{c(n s + t, k) \mid n, k \in \mathbb{N}\} = \mathbb{Z},$$
+  formalized for both $n \ge 1$ and $n \ge 0$ as well as with `ℤ`-typed parameters $s > t \ge 0$, together with the direct algebraic equivalence `Papers.arxiv_0909_0995.cyclotomicCoeffArithProgRange_iff_posArithProg` between Theorem 1.1 and Theorem 1.2 and the $s = 1, t = 0$ specialization $S(m) = R(m) = \mathbb{Z}$ (`Papers.arxiv_0909_0995.cyclotomicCoeffMulRange_eq_univ`, `Papers.arxiv_0909_0995.recipCyclotomicCoeffMulRange_eq_univ`).
+- **Lemma 2.1** (`Papers.arxiv_0909_0995.coeff_inv_cyclotomic_rat`, `Papers.arxiv_0909_0995.mem_range_intCast_coeff_inv_cyclotomic_rat`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_of_modEq`): Every rational Taylor coefficient of $(\Phi_n(X))^{-1} \in \mathbb{Q}\llbracket X \rrbracket$ is an integer whose value depends only on $k \bmod n$.
+- **Lemma 2.2** (`Papers.arxiv_0909_0995.cyclotomicCoeffMulRange_eq_radical`, `Papers.arxiv_0909_0995.recipCyclotomicCoeffMulRange_eq_radical`): For $m \ge 1$ and its squarefree kernel $\kappa(m) = \prod_{p \mid m} p$ (`UniqueFactorizationMonoid.radical m`), $S(m) = S(\kappa(m))$ and $R(m) = R(\kappa(m))$.
+- **Lemma 2.3** (`Papers.arxiv_0909_0995.primeCountingMod_isEquivalent`, `Papers.arxiv_0909_0995.tendsto_primeCountingMod_div`): Quantitative form of Dirichlet's theorem $\pi(x; m, a) \sim \frac{x}{\varphi(m) \log x}$ as $x \to \infty$ for $m \ge 1$ and $\gcd(a, m) = 1$, derived from the prime-counting Chebotarev density theorem over $\mathbb{Q}(\zeta_m)$.
+- **Lemma 2.4** (`Papers.arxiv_0909_0995.exists_ncard_primes_in_Ioo_modEq_one`, `Papers.arxiv_0909_0995.exists_strictMono_primes_in_Ioo_modEq_one`): For $m, t \ge 1$ and real $r > 1$, every sufficiently large open interval $(n, r n)$ contains at least $t$ primes congruent to $1$ modulo $m$.
+
+## Section-to-Module Mapping
+
+| Source section (`arXiv:0909.0995v1`) | Lean module | Key declarations |
+|:--- |:--- |:--- |
+| Section 1 (definitions of $a(n,k)$, $c(n,k)$, $S(m)$, $R(m)$, $S(m;s,t)$, $R(m;s,t)$) | `Papers/arxiv-0909.0995/ReciprocalSeries.lean` | `Papers.arxiv_0909_0995.cyclotomicCoeff`, `Papers.arxiv_0909_0995.recipCyclotomicSeries`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff`, `Papers.arxiv_0909_0995.cyclotomicCoeffMulRange`, `Papers.arxiv_0909_0995.recipCyclotomicCoeffMulRange`, `Papers.arxiv_0909_0995.cyclotomicCoeffArithProgRange`, `Papers.arxiv_0909_0995.recipCyclotomicCoeffArithProgRange` |
+| Section 1 (Theorems 1.1 & 1.2, equivalence remark) | `Papers/arxiv-0909.0995/MainTheorem.lean` | `Papers.arxiv_0909_0995.cyclotomicCoeffArithProgRange_eq_univ`, `Papers.arxiv_0909_0995.recipCyclotomicCoeffArithProgRange_eq_univ`, `Papers.arxiv_0909_0995.cyclotomicCoeffArithProgRange_iff_posArithProg`, `Papers.arxiv_0909_0995.cyclotomicCoeff_posArithProg_eq_univ`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_posArithProg_eq_univ`, `Papers.arxiv_0909_0995.cyclotomicCoeff_and_recip_arithProg_eq_univ`, `Papers.arxiv_0909_0995.cyclotomicCoeff_intArithProg_eq_univ` |
+| Section 2, Lemmas 2.1 & 2.2 | `Papers/arxiv-0909.0995/ReciprocalSeries.lean` | `Papers.arxiv_0909_0995.mem_range_intCast_coeff_inv_cyclotomic_rat`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_of_modEq`, `Papers.arxiv_0909_0995.cyclotomicCoeffMulRange_eq_radical`, `Papers.arxiv_0909_0995.recipCyclotomicCoeffMulRange_eq_radical` |
+| Section 2, Lemmas 2.3 & 2.4 | `Papers/arxiv-0909.0995/DirichletPrimes.lean` | `Papers.arxiv_0909_0995.primeCountingMod_eq_ncard`, `Papers.arxiv_0909_0995.cast_primeCountingMod_eq_primeCount`, `Papers.arxiv_0909_0995.tendsto_primeCountingMod_div`, `Papers.arxiv_0909_0995.primeCountingMod_isEquivalent`, `Papers.arxiv_0909_0995.exists_ncard_primes_in_Ioo_modEq_one`, `Papers.arxiv_0909_0995.exists_strictMono_primes_in_Ioo_modEq_one` |
+| Section 3, Equation (4) & residue-class evaluations of $c(m, k)$ | `Papers/arxiv-0909.0995/ReciprocalSeries.lean` | `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_coeff_of_lt_sndMinPrime_add_two`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_one_of_modEq_zero`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_one_of_modEq_one`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_one_of_modEq_two_of_odd`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_zero_of_modEq_two_of_even`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_neg_one_of_modEq_sndMinPrime`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_eq_neg_one_of_modEq_sndMinPrime_add_one` |
+| Section 3, Equations (1), (2), (3), (5), (6) & proof of Theorem 1.1 | `Papers/arxiv-0909.0995/MainTheorem.lean` | `Papers.arxiv_0909_0995.exists_squarefree_moebius_eq_one_subset`, `Papers.arxiv_0909_0995.auxFactorNeg`, `Papers.arxiv_0909_0995.auxFactorPos`, `Papers.arxiv_0909_0995.mk_span_X_pow_cyclotomic_mul_auxFactorNeg`, `Papers.arxiv_0909_0995.mk_span_X_pow_recipCyclotomicSeries_mul_auxFactorPos`, `Papers.arxiv_0909_0995.cyclotomicCoeff_mul_auxFactorNeg_eq_sub`, `Papers.arxiv_0909_0995.recipCyclotomicCoeff_mul_auxFactorPos_eq_sub` |
+| Umbrella re-export | `Papers/arxiv-0909.0995.lean` | Re-exports `DirichletPrimes`, `ReciprocalSeries`, and `MainTheorem` |

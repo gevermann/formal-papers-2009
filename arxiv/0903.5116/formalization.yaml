@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0903.5116"
+  description: "Lean 4 formalization of \"Remarks on the sequential effect algebras\" (arXiv:0903.5116)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Remarks on the sequential effect algebras"
+    authors:
+      - "Shen Jun"
+      - "Wu Junde"
+    id: "https://arxiv.org/abs/0903.5116"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0903.5116"
+    source_category: "arxiv"
+    arxiv: "0903.5116"
+    arxiv_version: "v1"
+    submitted_date: "2009-03-29"
+    updated_date: "2009-03-29"
+    doi: "10.1016/S0034-4877(09)90015-5"
+    venue: "Report Math. Physi. 63(2009), 441-446"
+
+classification:
+  arxiv:
+    - "math-ph"
+    - "math.LO"
+    - "math.MP"
+    - "math.QA"
+    - "quant-ph"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"

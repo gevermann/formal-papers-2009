@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv-0908.2707"
+  description: "Lean 4 formalization of \"On optimal heuristic randomized semidecision procedures, with application to proof complexity\" (arxiv:0908.2707)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On optimal heuristic randomized semidecision procedures, with application to proof complexity"
+    authors:
+      - "Edward A. Hirsch"
+      - "Dmitry Itsykson"
+    id: "arxiv:0908.2707"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0908.2707"
+    source_category: "arxiv"
+    arxiv: "0908.2707"
+    arxiv_version: "v2"
+    submitted_date: "2009-08-19"
+    updated_date: "2010-02-03"
+
+classification:
+  arxiv:
+    - "cs.CC"
+    - "cs.LO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/cslib-community/cslib-frontier"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

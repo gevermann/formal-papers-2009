@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0904.0538"
+  description: "Lean 4 formalization of \"Cesàro summation for random fields\" (arXiv:0904.0538v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Cesàro summation for random fields"
+    authors:
+      - "Allan Gut"
+      - "Ulrich Stadtmüller"
+    id: "https://arxiv.org/abs/0904.0538v1"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0904.0538v1"
+    source_category: "arxiv"
+    arxiv: "0904.0538v1"
+    arxiv_version: "v1"
+    submitted_date: "2009-04-03"
+
+classification:
+  arxiv:
+    - "math.PR"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

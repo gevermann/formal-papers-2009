@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv-0912.3429"
+  description: "Lean 4 formalization of \"Decidability of the interval temporal logic ABBar over the natural numbers\" (arxiv:0912.3429)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Decidability of the interval temporal logic ABBar over the natural numbers"
+    authors:
+      - "A. Montanari"
+      - "G. Puppis"
+      - "P. Sala"
+      - "G. Sciavicco"
+    id: "arxiv:0912.3429"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0912.3429"
+    source_category: "arxiv"
+    arxiv: "0912.3429"
+    language: "en"
+    note: "arXiv open-access under CC-BY-3.0 (http://creativecommons.org/licenses/by/3.0/)."
+
+classification:
+  arxiv:
+    - "cs.LO"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover/cslib"
+    relationship: "builds-on"
+  - id: "https://github.com/cslib-community/cslib-frontier"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"

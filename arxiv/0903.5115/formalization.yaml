@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-0903.5115"
+  description: "Lean 4 formalization of \"The average value inequality in sequential effect algebras\" (arXiv:0903.5115v1)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "The average value inequality in sequential effect algebras"
+    authors:
+      - "Shen Jun"
+      - "Wu Junde"
+    id: "https://arxiv.org/abs/0903.5115"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0903.5115"
+    source_category: "arxiv"
+    arxiv: "0903.5115"
+    arxiv_version: "v1"
+    submitted_date: "2009-03-29"
+    venue: "Acta Math. Sinica English Series, 2010(26), 831-836"
+
+classification:
+  arxiv:
+    - "math-ph"
+    - "math.LO"
+    - "math.MP"
+    - "math.QA"
+    - "quant-ph"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

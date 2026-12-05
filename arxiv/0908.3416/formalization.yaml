@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0908.3416"
+  description: "Lean 4 formalization of \"Taylor Expansion and Discretization Errors in Gaussian Beam Superposition\" (arXiv:0908.3416v2)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Taylor Expansion and Discretization Errors in Gaussian Beam Superposition"
+    authors:
+      - "Mohammad Motamed"
+      - "Olof Runborg"
+    id: "https://arxiv.org/abs/0908.3416"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0908.3416"
+    source_category: "arxiv"
+    arxiv: "0908.3416"
+    arxiv_version: "v2"
+    submitted_date: "2010-02-04"
+    updated_date: "2026-06-03"
+    note: "source_tarball_sha256=08478e90c51b621d36ff716772dacdee9701976db4ed20e0d3d3d70945616a42"
+
+classification:
+  arxiv:
+    - "math.NA"
+    - "cs.NA"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

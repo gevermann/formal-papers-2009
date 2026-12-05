@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0911.4576"
+  description: "Lean 4 formalization of \"Centers of symmetric cellular algebras\" (arXiv:0911.4576)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Centers of symmetric cellular algebras"
+    authors:
+      - "Yanbo Li"
+    id: "https://arxiv.org/abs/0911.4576"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0911.4576"
+    source_category: "arxiv"
+    arxiv: "0911.4576"
+    arxiv_version: "v1"
+    submitted_date: "2009-11-24"
+
+classification:
+  arxiv:
+    - "math.RT"
+    - "math.RA"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "Two statement discrepancies in Section 3, Example 1 (main.tex:534-543 and 550-556) are formally witnessed and repaired under standard Lean axioms; see README.md (## Formalization Notes)."
+
+review:
+  status: "agent-reviewed"

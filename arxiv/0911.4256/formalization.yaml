@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0911.4256"
+  description: "Lean 4 formalization of \"Improved variational approach for the Cornell potential\" (arXiv:0911.4256)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Improved variational approach for the Cornell potential"
+    authors:
+      - "V. V. Kudryashov"
+      - "V. I. Reshetnyak"
+    id: "https://arxiv.org/abs/0911.4256"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-PDDC"
+    license_url: "https://creativecommons.org/licenses/publicdomain/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0911.4256"
+    source_category: "arxiv"
+    arxiv: "0911.4256"
+    arxiv_version: "v1"
+    submitted_date: "2009-11-22"
+    updated_date: "2009-11-22"
+    venue: "Nonlinear Dynamics and Applications. Proceedingsof the Fifteenth Annual Seminar NPCS'2008, Minsk, 2008, pp. 77-80"
+
+classification:
+  arxiv:
+    - "math-ph"
+    - "hep-ph"
+    - "math.MP"
+    - "quant-ph"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"

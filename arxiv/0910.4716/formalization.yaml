@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "arxiv-0910.4716"
+  description: "Lean 4 formalization of \"Bounds for the relative n-th nilpotency degree in compact groups\" (arXiv:0910.4716)."
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Bounds for the relative n-th nilpotency degree in compact groups"
+    authors:
+      - "Rashid Rezaei"
+      - "Francesco G. Russo"
+    id: "https://arxiv.org/abs/0910.4716"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-3.0"
+    license_url: "https://creativecommons.org/licenses/by/3.0/"
+    author_endorsement: "not-contacted"
+    year: 2009
+    url: "https://arxiv.org/abs/0910.4716"
+    source_category: "arxiv"
+    arxiv: "0910.4716"
+    arxiv_version: "v4"
+    submitted_date: "2009-10-25"
+    updated_date: "2012-06-19"
+    doi: "10.1142/S1793557111000411"
+    venue: "Asian-European Journal of Mathematics, Vol. 4, No. 3 (2011), 495-506"
+    note: "source_tarball_sha256=ed2d2d7b0ae216f805871a354787c25d28eab36eca33452289fb861427b11eb9"
+
+classification:
+  arxiv:
+    - "math.GR"
+    - "math.PR"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+fidelity:
+  divergences: "See README.md#formalization-notes"
+
+review:
+  status: "agent-reviewed"
