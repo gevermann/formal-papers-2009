@@ -1,0 +1,17 @@
+✔ [12596/12610] Built Papers.arxiv_0912_4775.GeneralMetricFlow (17s)
+✖ [12598/12610] Building Papers.arxiv_0912_4775.NormalizedRicciSurface (14s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_0912_4775/NormalizedRicciSurface.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_0912_4775/NormalizedRicciSurface.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_0912_4775/NormalizedRicciSurface.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_0912_4775/NormalizedRicciSurface.c --setup /work/paper/.lake/build/ir/Papers/arxiv_0912_4775/NormalizedRicciSurface.setup.json --json
+error: Papers/arxiv_0912_4775/NormalizedRicciSurface.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [12602/12610] Built Papers.arxiv_0912_4775.UnnormalizedRicciFlow (27s)
+✖ [12604/12610] Building Papers.arxiv_0912_4775.YamabeFlow (34s)
+trace: .> LEAN_PATH=/paperlib/.lake/packages/Cli/.lake/build/lib/lean:/paperlib/.lake/packages/batteries/.lake/build/lib/lean:/paperlib/.lake/packages/Qq/.lake/build/lib/lean:/paperlib/.lake/packages/aesop/.lake/build/lib/lean:/paperlib/.lake/packages/proofwidgets/.lake/build/lib/lean:/paperlib/.lake/packages/importGraph/.lake/build/lib/lean:/paperlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/paperlib/.lake/packages/plausible/.lake/build/lib/lean:/paperlib/.lake/packages/mathlib/.lake/build/lib/lean:/paperlib/.lake/packages/TauCeti/.lake/build/lib/lean:/paperlib/.lake/packages/cslib/.lake/build/lib/lean:/paperlib/.lake/packages/cslib-frontier/.lake/build/lib/lean:/paperlib/.lake/build/lib/lean:/work/paper/.lake/build/lib/lean /opt/elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /work/paper/Papers/arxiv_0912_4775/YamabeFlow.lean -o /work/paper/.lake/build/lib/lean/Papers/arxiv_0912_4775/YamabeFlow.olean -i /work/paper/.lake/build/lib/lean/Papers/arxiv_0912_4775/YamabeFlow.ilean -c /work/paper/.lake/build/ir/Papers/arxiv_0912_4775/YamabeFlow.c --setup /work/paper/.lake/build/ir/Papers/arxiv_0912_4775/YamabeFlow.setup.json --json
+error: Papers/arxiv_0912_4775/YamabeFlow.lean:43:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [12606/12610] Built Papers.arxiv_0912_4775.UnnormalizedRicciPinching (37s)
+Some required targets logged failures:
+- Papers.arxiv_0912_4775.NormalizedRicciSurface
+- Papers.arxiv_0912_4775.YamabeFlow
+error: build failed
