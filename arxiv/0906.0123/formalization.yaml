@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-0906.0123"
-  description: "Lean 4 formalization of the finite results of Chiniforooshan and Chvátal, A de Bruijn - Erdős theorem and metric spaces (arXiv:0906.0123): the K^3_4-free hypergraph line bound (Lemma 2.1), the 0.25 (n/ρ)^{2/3} bound for metric spaces with distance ratio ρ (Theorem 3.1), the √(t/2) bound for graph metrics of diameter t (Theorem 4.1), the 2^{-8/7} n^{2/7} bound for graph metrics (Corollary 4.2, repaired for n ≥ 2), Lemma 5.2 on 1-2 metric spaces, and the Chen-Chvátal lg n bound."
+  description: "Lean 4 formalization of Chiniforooshan and Chvátal, A de Bruijn - Erdős theorem and metric spaces (arXiv:0906.0123): the K^3_4-free hypergraph line bound (Lemma 1), the 0.25 (n/ρ)^{2/3} bound for metric spaces with distance ratio ρ (Theorem 1), the √(t/2) bound for graph metrics of diameter t (Theorem 2), the 2^{-8/7} n^{2/7} bound for graph metrics (Corollary 1, repaired for n ≥ 2), Lemma 2 and the asymptotic Θ(n^{4/3}) bounds for 1-2 metric spaces (Theorem 3), and the Chen-Chvátal lg n bound."
   authors:
     - "Formal Papers Contributor"
   license: "Apache-2.0"

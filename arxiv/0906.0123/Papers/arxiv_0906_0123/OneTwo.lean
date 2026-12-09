@@ -14,9 +14,9 @@ public import Papers.arxiv_0906_0123.Basic
 import Mathlib.Tactic.Linarith
 
 /-!
-# Lemma 5.2: lines in `1`-`2` metric spaces
+# Lemma 2: lines in `1`-`2` metric spaces
 
-Section 5 of Chiniforooshan–Chvátal (`main.tex:404–444`).
+Section 5 of Chiniforooshan–Chvátal (`main.tex:303–340`).
 
 A *`1`-`2` metric space* is a metric space in which each nonzero distance equals `1` or `2`.
 Points `u, v` are *twins* if `d(u, v) = 2` and `d(u, w) = d(v, w)` for all `w ∉ {u, v}`.
@@ -25,7 +25,7 @@ Points `u, v` are *twins* if `d(u, v) = 2` and `d(u, w) = d(v, w)` for all `w �
 
 - `mem_mline_iff_of_isOneTwo`: in a `1`-`2` metric space, a point `w ∉ {u, v}` lies on the line
   `uv` iff `d(u, v) + d(u, w) + d(v, w) = 4`, i.e. exactly one of the three distances is `2`.
-- `lemma_5_2_i` … `lemma_5_2_vi`: **Lemma 5.2** (`12triv`), parts (i)–(vi).
+- `lemma_2_i` … `lemma_2_vi`: **Lemma 2** (`12triv`), parts (i)–(vi).
 -/
 
 public section
@@ -50,7 +50,7 @@ def IsTwin (d : X → X → ℝ) (u v : X) : Prop := d u v = 2 ∧ ∀ w, w ≠ 
 omit [Fintype X] [DecidableEq X] in
 theorem isOneTwo_iff {d : X → X → ℝ} :
     IsOneTwo d ↔ IsMetric d ∧ ∀ x y, x ≠ y → d x y = 1 ∨ d x y = 2 :=
-  ⟨fun h ↦ ⟨h.1, h.2⟩, fun ⟨h1, h2⟩ ↦ ⟨h1, h2⟩⟩
+  ⟨fun h ↦ ⟨h.isMetric, h.one_or_two⟩, fun ⟨h1, h2⟩ ↦ ⟨h1, h2⟩⟩
 
 omit [Fintype X] [DecidableEq X] in
 theorem isTwin_iff {d : X → X → ℝ} {u v : X} :
@@ -102,6 +102,18 @@ theorem IsOneTwo.le_two {x y : X} (hxy : x ≠ y) : d x y ≤ 2 := by
 omit [Fintype X] [DecidableEq X] in
 theorem IsOneTwo.self (x : X) : d x x = 0 := (h.isMetric.eq_zero_iff x x).mpr rfl
 
+omit [Fintype X] [DecidableEq X] in
+theorem IsOneTwo.isTwin_symm {u v : X} (ht : IsTwin d u v) : IsTwin d v u := by
+  obtain ⟨hd, hw⟩ := isTwin_iff.mp ht
+  exact isTwin_iff.mpr ⟨by rw [h.symm, hd], fun w hwv hwu ↦ (hw w hwu hwv).symm⟩
+
+omit [Fintype X] [DecidableEq X] in
+theorem IsOneTwo.ne_of_isTwin {u v : X} (ht : IsTwin d u v) : u ≠ v := by
+  obtain ⟨hd, -⟩ := isTwin_iff.mp ht
+  intro huv
+  rw [huv, h.self] at hd
+  norm_num at hd
+
 /-- In a `1`-`2` metric space, `w ∉ {u, v}` lies on `uv` iff `d(u,v) + d(u,w) + d(v,w) = 4`. -/
 theorem mem_mline_iff_of_isOneTwo {u v w : X} (huv : u ≠ v) (hwu : w ≠ u) (hwv : w ≠ v) :
     w ∈ mline d u v ↔ d u v + d u w + d v w = 4 := by
@@ -114,9 +126,9 @@ theorem mem_mline_iff_of_isOneTwo {u v w : X} (huv : u ≠ v) (hwu : w ≠ u) (h
   rcases h.one_or_two u v huv with a | a <;> rcases h.one_or_two u w (Ne.symm hwu) with b | b <;>
     rcases h.one_or_two v w (Ne.symm hwv) with c | c <;> (rw [a, b, c]; norm_num)
 
-/-- **Lemma 5.2 (i).** If `u₁, u₂, u₃, u₄` are distinct with all mutual distances `1`, then
+/-- **Lemma 2 (i).** If `u₁, u₂, u₃, u₄` are distinct with all mutual distances `1`, then
 `u₁u₂ ≠ u₃u₄`. -/
-theorem lemma_5_2_i {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (_h14 : u₁ ≠ u₄)
+theorem lemma_2_i {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (_h14 : u₁ ≠ u₄)
     (h23 : u₂ ≠ u₃) (_h24 : u₂ ≠ u₄) (_h34 : u₃ ≠ u₄)
     (hd : ∀ i j, i ∈ ({u₁, u₂, u₃, u₄} : Finset X) → j ∈ ({u₁, u₂, u₃, u₄} : Finset X) →
       i ≠ j → d i j = 1) :
@@ -128,9 +140,9 @@ theorem lemma_5_2_i {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ 
     hd u₂ u₃ (by simp) (by simp) h23] at hm
   norm_num at hm
 
-/-- **Lemma 5.2 (ii).** If `u₁, u₂, u₃, u₄` are distinct, `d(u₁,u₂) = 1` and `d(u₃,u₄) = 2`,
+/-- **Lemma 2 (ii).** If `u₁, u₂, u₃, u₄` are distinct, `d(u₁,u₂) = 1` and `d(u₃,u₄) = 2`,
 then `u₁u₂ ≠ u₃u₄`. -/
-theorem lemma_5_2_ii {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h14 : u₁ ≠ u₄)
+theorem lemma_2_ii {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h14 : u₁ ≠ u₄)
     (h23 : u₂ ≠ u₃) (h24 : u₂ ≠ u₄) (h34 : u₃ ≠ u₄) (hd12 : d u₁ u₂ = 1) (hd34 : d u₃ u₄ = 2) :
     mline d u₁ u₂ ≠ mline d u₃ u₄ := by
   intro hL
@@ -145,9 +157,9 @@ theorem lemma_5_2_ii {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u₁
   rw [h.symm u₃ u₁, h.symm u₃ u₂] at *
   linarith
 
-/-- **Lemma 5.2 (iii).** If `u₁, u₂, u₃, u₄` are distinct, `d(u₁,u₂) = d(u₃,u₄) = 2`, and `u₄`
+/-- **Lemma 2 (iii).** If `u₁, u₂, u₃, u₄` are distinct, `d(u₁,u₂) = d(u₃,u₄) = 2`, and `u₄`
 has a twin other than `u₃`, then `u₁u₂ ≠ u₃u₄`. -/
-theorem lemma_5_2_iii {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h14 : u₁ ≠ u₄)
+theorem lemma_2_iii {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h14 : u₁ ≠ u₄)
     (h23 : u₂ ≠ u₃) (h24 : u₂ ≠ u₄) (h34 : u₃ ≠ u₄) (hd12 : d u₁ u₂ = 2) (hd34 : d u₃ u₄ = 2)
     (htw : ∃ z, z ≠ u₃ ∧ IsTwin d u₄ z) :
     mline d u₁ u₂ ≠ mline d u₃ u₄ := by
@@ -175,9 +187,9 @@ theorem lemma_5_2_iii {u₁ u₂ u₃ u₄ : X} (h12 : u₁ ≠ u₂) (h13 : u�
   have := h.one_le (Ne.symm hz3)
   linarith
 
-/-- **Lemma 5.2 (iv).** If `u₁, u₂, u₃` are distinct, `d(u₁,u₂) = d(u₂,u₃) = 1` and `u₁, u₃`
+/-- **Lemma 2 (iv).** If `u₁, u₂, u₃` are distinct, `d(u₁,u₂) = d(u₂,u₃) = 1` and `u₁, u₃`
 are not twins, then `u₁u₂ ≠ u₂u₃`. -/
-theorem lemma_5_2_iv {u₁ u₂ u₃ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h23 : u₂ ≠ u₃)
+theorem lemma_2_iv {u₁ u₂ u₃ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h23 : u₂ ≠ u₃)
     (hd12 : d u₁ u₂ = 1) (hd23 : d u₂ u₃ = 1) (htw : ¬IsTwin d u₁ u₃) :
     mline d u₁ u₂ ≠ mline d u₂ u₃ := by
   intro hL
@@ -198,9 +210,9 @@ theorem lemma_5_2_iv {u₁ u₂ u₃ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ 
     rcases h.one_or_two u₃ w (Ne.symm hw3) with c | c <;>
     (rw [a, b, c] at hiff; rw [a, c] at hne; revert hiff hne; norm_num)
 
-/-- **Lemma 5.2 (v).** If `u₁, u₂, u₃` are distinct, `d(u₁,u₂) = 1`, `d(u₂,u₃) = 2`, and `u₃`
+/-- **Lemma 2 (v).** If `u₁, u₂, u₃` are distinct, `d(u₁,u₂) = 1`, `d(u₂,u₃) = 2`, and `u₃`
 has a twin other than `u₂`, then `u₁u₂ ≠ u₂u₃`. -/
-theorem lemma_5_2_v {u₁ u₂ u₃ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h23 : u₂ ≠ u₃)
+theorem lemma_2_v {u₁ u₂ u₃ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h23 : u₂ ≠ u₃)
     (hd12 : d u₁ u₂ = 1) (hd23 : d u₂ u₃ = 2) (htw : ∃ z, z ≠ u₂ ∧ IsTwin d u₃ z) :
     mline d u₁ u₂ ≠ mline d u₂ u₃ := by
   obtain ⟨z, hz2, hz3d, hzw⟩ := htw
@@ -220,9 +232,9 @@ theorem lemma_5_2_v {u₁ u₂ u₃ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u
   rw [hL, mem_mline_iff_of_isOneTwo h h23 hz2 hz3, hd23, dz2, hz3d] at mz
   norm_num at mz
 
-/-- **Lemma 5.2 (vi).** If `u₁, u₂, u₃` are distinct and `d(u₁,u₂) = d(u₂,u₃) = 2`, then
+/-- **Lemma 2 (vi).** If `u₁, u₂, u₃` are distinct and `d(u₁,u₂) = d(u₂,u₃) = 2`, then
 `u₁u₂ ≠ u₂u₃`. -/
-theorem lemma_5_2_vi {u₁ u₂ u₃ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h23 : u₂ ≠ u₃)
+theorem lemma_2_vi {u₁ u₂ u₃ : X} (h12 : u₁ ≠ u₂) (h13 : u₁ ≠ u₃) (h23 : u₂ ≠ u₃)
     (hd12 : d u₁ u₂ = 2) (hd23 : d u₂ u₃ = 2) :
     mline d u₁ u₂ ≠ mline d u₂ u₃ := by
   intro hL
